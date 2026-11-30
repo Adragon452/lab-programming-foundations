@@ -25,6 +25,17 @@ You've been hired by a startup company called HomeGuard to develop a prototype f
 
 ---
 
+## Core path
+
+1. Create one sensor dictionary.
+2. Create one alert dictionary.
+3. Write the abnormal-reading checks.
+4. Generate and process readings.
+5. Create the `Sensor` class.
+6. Connect the components and test three scenarios.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
+
 ## Introduction
 
 Welcome to the HomeGuard Security System lab! In this exercise, you'll build a complete simulator for a smart home monitoring system. This lab will help you practice fundamental programming concepts that are essential for AI and software development.
@@ -76,90 +87,210 @@ The simulator must handle these scenarios:
 - Temperature outside comfort range (65-75°F) when home is in "home" mode
 - Unusual patterns (like a door left open for >5 minutes)
 
-
-Submit one `lab_proof.md` with the program path, run command, output from fixed cases, and a short explanation of one edge case.
-
-## Pseudocode
-
-```text
-INPUT: fixed examples or user inputs
-DECIDE: variables, functions, structures, and rules
-BUILD: the smallest program that handles the examples
-VERIFY: run fixed cases and inspect deterministic output
-EXPLAIN: defend one design choice and one edge case
-```
-
-## Prompt Discipline
-
-Use AI for review, debugging, or critique. Do not ask it to produce the final artifact or final answer.
-
-```text
-Role: Code reviewer
-Task: Review my pseudocode and test cases before I submit.
-Inputs: pseudocode, program path, test inputs, and observed output.
-Constraints: Do not write the program for me. Identify missing cases and unclear evidence.
-Output format: three code risks, two test checks, and one simplification.
-Verification: Name the output that best proves the program works.
-```
-
-## Build
+---
 
 ## Step-by-Step Instructions
 
 ### Step 1: Setting Up the Project
 
-Do: Create your project file and set up the basic structure.
+**Objective:** Create your project file and set up the basic structure.
 
-Do:
-1. Create a new Python file named `homeguard_system.py` (or `homeguard_system.ipynb` if you prefer a notebook)
+**What to do:**
+1. Create a new Python file named `homeguard_system.ipynb`
 2. Add a header comment with your name and the project description
 3. Import the necessary modules (`random` for generating sensor readings and `datetime` for timestamps)
 
-Verify: You should have a Python file that runs without errors (though it won't do anything yet).
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
 
-**Checkpoint:** Run your file (`python homeguard_system.py` for a `.py` file, or "Run All" in your notebook). It should execute without errors.
+```python
+"""
+HomeGuard Security System Simulator
+Author: [Your Name]
+Description: A smart home monitoring system that processes sensor readings
+             and triggers alerts for security, safety, and comfort issues.
+"""
+
+import random
+from datetime import datetime
+
+# System configuration
+HOME_MODES = ["HOME", "AWAY", "SLEEP"]
+ALERT_SEVERITIES = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+
+# Current system state
+current_mode = "AWAY"
+```
+
+</details>
+
+**Expected outcome:** You should have a Python file that runs without errors (though it won't do anything yet).
+
+**Checkpoint:** Run your file with `python homeguard_system.py`. It should execute without errors.
 
 ---
 
 ### Step 2: Creating Data Structures
 
-Do: Define the data structures (dictionaries) that will represent sensors, alerts, and system state.
+**Objective:** Define the data structures (dictionaries) that will represent sensors, alerts, and system state.
 
-Do:
+**What to do:**
 1. Create a function that initializes sensor data structures
 2. Define the structure for storing sensor information
 3. Define the structure for storing alert information
 
 **Explanation:** In Python, we use dictionaries to represent structured data. A dictionary is like a container that stores key-value pairs. For example, a sensor might have an "id", "location", "type", and "current_value".
 
-Verify: You now have functions to create sensor and alert structures, and a list of sensors initialized.
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+def create_sensor(sensor_id, location, sensor_type, threshold=None):
+    """
+    Creates a sensor data structure.
+    
+    Parameters:
+    - sensor_id: Unique identifier for the sensor
+    - location: Where the sensor is located (e.g., "Living Room")
+    - sensor_type: Type of sensor ("motion", "temperature", "door", "smoke")
+    - threshold: Optional threshold value for the sensor
+    
+    Returns:
+    - A dictionary representing the sensor
+    """
+    sensor = {
+    }
+    return sensor
+
+def create_alert(severity, message, sensor_id, timestamp):
+    """
+    Creates an alert data structure.
+    
+    Parameters:
+    - severity: Alert severity level (LOW, MEDIUM, HIGH, CRITICAL)
+    - message: Description of the alert
+    - sensor_id: ID of the sensor that triggered the alert
+    - timestamp: When the alert was triggered
+    
+    Returns:
+    - A dictionary representing the alert
+    """
+    alert = {
+    }
+    return alert
+
+# Initialize sensors for the Peterson home
+sensors = [
+    create_sensor(), #motion for the living room 
+    create_sensor(), #temperature for the kitchen with threshold
+    create_sensor(), #door for the front door
+    create_sensor()  #smoke for the bedroom 
+]
+```
+
+</details>
+
+**Expected outcome:** You now have functions to create sensor and alert structures, and a list of sensors initialized.
 
 **Checkpoint:** Add a test print statement to verify your sensors are created:
+
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+print(f"Initialized {len(sensors)} sensors")
+for sensor in sensors:
+    print(f"  - {sensor['id']}: {sensor['location']} ({sensor['type']})")
+```
+
+</details>
 
 ---
 
 ### Step 3: Implementing If/Else Logic
 
-Do: Write conditional statements to check sensor thresholds and system modes.
+**Objective:** Write conditional statements to check sensor thresholds and system modes.
 
-Do:
+**What to do:**
 1. Create a function that checks if a sensor reading is abnormal
 2. Use if/else statements to compare values against thresholds
 3. Check the system mode to determine if alerts should be triggered
 
 **Explanation:** If/else statements allow your program to make decisions. For example, "IF the temperature is below 35°F, THEN trigger a critical alert."
 
-Verify: You have functions that use if/else statements to make decisions about sensor readings.
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+
+def is_abnormal_reading(sensor, reading_value):
+    """
+    Checks if a sensor reading is abnormal based on sensor type and thresholds.
+    
+    Parameters:
+    - sensor: Sensor dictionary
+    - reading_value: The current reading from the sensor
+    
+    Returns:
+    - True if the reading is abnormal, False otherwise
+    """
+    sensor_type = sensor["type"]
+    
+    # YOUR CODE HERE: Add if/else logic to check for abnormal readings
+    # For temperature sensors: check if below 35°F or above 95°F
+    # For motion sensors: check if motion is detected (reading_value == True)
+    # For door sensors: check if door is open (reading_value == "OPEN")
+    # For smoke sensors: check if smoke is detected (reading_value == "DETECTED")
+    
+
+
+def should_trigger_security_alert(sensor, reading_value, system_mode):
+    """
+    Determines if a security alert should be triggered.
+    
+    Parameters:
+    - sensor: Sensor dictionary
+    - reading_value: The current reading from the sensor
+    - system_mode: Current system mode (HOME, AWAY, SLEEP)
+    
+    Returns:
+    - True if a security alert should be triggered, False otherwise
+    """
+ 
+```
+
+</details>
+
+**Expected outcome:** You have functions that use if/else statements to make decisions about sensor readings.
 
 **Checkpoint:** Test your functions:
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+# Test temperature check
+test_sensor = create_sensor("TEMP_TEST", "Test Room", "temperature", threshold=35)
+print(f"34°F is abnormal: {is_abnormal_reading(test_sensor, 34)}")  # Should be True
+print(f"68°F is abnormal: {is_abnormal_reading(test_sensor, 68)}")  # Should be False
+
+# Test security alert
+motion_sensor = create_sensor("MOTION_TEST", "Test Room", "motion")
+print(f"Motion in AWAY mode triggers alert: {should_trigger_security_alert(motion_sensor, True, 'AWAY')}")  # Should be True
+print(f"Motion in HOME mode triggers alert: {should_trigger_security_alert(motion_sensor, True, 'HOME')}")  # Should be False
+```
+
+</details>
 
 ---
 
 ### Step 4: Building Functions
 
-Do: Create functions to generate sensor readings, process them, trigger alerts, and log events.
+**Objective:** Create functions to generate sensor readings, process them, trigger alerts, and log events.
 
-Do:
+**What to do:**
 1. Write a function to generate realistic sensor readings
 2. Create a function to process readings and determine if alerts are needed
 3. Implement a function to trigger and display alerts
@@ -167,39 +298,298 @@ Do:
 
 **Explanation:** Functions are reusable blocks of code that perform specific tasks. They help organize your code and make it easier to maintain.
 
-Verify: You have all the core functions needed to process sensor data and trigger alerts.
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+def generate_reading(sensor):
+    """
+    Generates a realistic reading for a sensor.
+    
+    Parameters:
+    - sensor: Sensor dictionary
+    
+    Returns:
+    - A realistic reading value based on sensor type
+    """    
+    # YOUR CODE HERE: Generate appropriate readings based on sensor type
+    # Use random values to simulate real sensor data
+    # - Temperature: random value between 30-100°F
+    # - Motion: random boolean (True/False)
+    # - Door: random choice between "OPEN" and "CLOSED"
+    # - Smoke: random choice between "CLEAR" and "DETECTED"
+
+
+def process_reading(sensor, reading_value, system_mode):
+    """
+    Processes a sensor reading and determines if alerts are needed.
+    
+    Parameters:
+    - sensor: Sensor dictionary
+    - reading_value: The reading from the sensor
+    - system_mode: Current system mode
+    
+    Returns:
+    - A list of alerts (empty if no alerts needed)
+    """
+    alerts = []
+    timestamp = datetime.now().strftime("%H:%M:%S")
+    
+    # YOUR CODE HERE: Check for different types of alerts
+    # 1. Check for security alerts (motion/door in AWAY mode)
+    # 2. Check for safety alerts (temperature extremes, smoke)
+    # 3. Check for comfort notifications (temperature out of range in HOME mode)
+    
+    # Security alerts
+  
+
+    # Safety alerts
+    
+    
+    # Comfort notifications (only in HOME mode)
+    pass 
+
+# Feel free to change the function signatures or add helper functions as needed, these are just some suggestions to make the code more friendly! 
+def trigger_alert(alert):
+    """
+    Displays an alert to the user.
+    
+    Parameters:
+    - alert: Alert dictionary
+    """
+    severity_symbol = {
+        "LOW": "ℹ️",
+        "MEDIUM": "⚠️",
+        "HIGH": "🚨",
+        "CRITICAL": "🔥"
+    }
+    
+    symbol = severity_symbol.get(alert["severity"], "⚠️")
+    print(f"[ALERT!] {symbol} {alert['severity']}: {alert['message']}")
+
+def log_event(message, timestamp=None):
+    """
+    Logs an event to the console.
+    
+    Parameters:
+    - message: The message to log
+    - timestamp: Optional timestamp (uses current time if not provided)
+    """
+    if timestamp is None:
+        timestamp = datetime.now().strftime("%H:%M:%S")
+    print(f"[LOG] [{timestamp}] {message}")
+```
+
+</details>
+
+**Expected outcome:** You have all the core functions needed to process sensor data and trigger alerts.
 
 **Checkpoint:** Test your functions:
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+# Test reading generation
+test_sensor = sensors[0]  # Motion sensor
+reading = generate_reading(test_sensor)
+print(f"Generated reading for {test_sensor['location']}: {reading}")
+
+# Test processing
+alerts = process_reading(test_sensor, True, "AWAY")
+if alerts:
+    trigger_alert(alerts[0])
+```
+
+</details>
 
 ---
 
 ### Step 5: Creating Classes
 
-Do: Convert the sensor dictionary into a Sensor class with methods.
+**Objective:** Convert the sensor dictionary into a Sensor class with methods.
 
-Do:
+**What to do:**
 1. Define a Sensor class with an `__init__` method
 2. Add methods: `read()`, `isAbnormal()`, and `reset()`
 3. Update your code to use the Sensor class instead of dictionaries
 
 **Explanation:** Classes are blueprints for creating objects. They combine data (properties) and functions (methods) into a single unit. This makes your code more organized and easier to work with.
 
-Verify: You have a Sensor class and can create sensor objects.
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+class Sensor:
+    """
+    Represents a sensor in the HomeGuard system.
+    """
+    
+    def __init__(self, sensor_id, location, sensor_type, threshold=None):
+        """
+        Initializes a new sensor.
+        
+        Parameters:
+        - sensor_id: Unique identifier for the sensor
+        - location: Where the sensor is located
+        - sensor_type: Type of sensor ("motion", "temperature", "door", "smoke")
+        - threshold: Optional threshold value for the sensor
+        """
+
+    
+    def read(self):
+        """
+        Generates and stores a new reading for this sensor.
+        
+        Returns:
+        - The reading value
+        """
+        # YOUR CODE HERE: Generate a reading and store it in self.current_value
+        
+    def isAbnormal(self):
+        """
+        Checks if the current reading is abnormal.
+        
+        Returns:
+        - True if the reading is abnormal, False otherwise
+        """
+        # YOUR CODE HERE: Use the is_abnormal_reading function logic
+  
+    
+    def reset(self):
+        """
+        Resets the sensor's current reading to None.
+        """
+        # YOUR CODE HERE: Set current_value to None
+        self.current_value = None
+    
+    def __str__(self):
+        """
+        Returns a string representation of the sensor.
+        """
+        status = "No reading" if self.current_value is None else str(self.current_value)
+        return f"{self.id} ({self.location}): {status}"
+
+# Create sensor objects using the class
+sensor_objects = [
+    Sensor("MOTION_001", "Living Room", "motion"),
+    Sensor("TEMP_001", "Kitchen", "temperature", threshold=35),
+    Sensor("DOOR_001", "Front Door", "door"),
+    Sensor("SMOKE_001", "Bedroom", "smoke")
+]
+```
+
+</details>
+
+**Expected outcome:** You have a Sensor class and can create sensor objects.
 
 **Checkpoint:** Test your class:
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+# Create and test a sensor
+test_sensor = Sensor("TEST_001", "Test Room", "temperature", threshold=35)
+test_sensor.read()
+print(f"Sensor reading: {test_sensor.current_value}")
+print(f"Is abnormal: {test_sensor.isAbnormal()}")
+print(f"Sensor info: {test_sensor}")
+```
+
+</details>
 
 ---
 
 ### Step 6: Integrating Everything
 
-Do: Combine all components into a complete simulator that runs continuously.
+**Objective:** Combine all components into a complete simulator that runs continuously.
 
-Do:
+**What to do:**
 1. Create a main simulation loop
 2. Integrate all your functions and classes
 3. Format the output to match the sample
 
-Verify: You have a complete, working simulator that runs and displays formatted output.
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+def run_simulation(duration_minutes=5, system_mode="AWAY"):
+    """
+    Runs the HomeGuard security system simulation.
+    
+    Parameters:
+    - duration_minutes: How long to run the simulation (default: 5 minutes)
+    - system_mode: System mode (HOME, AWAY, SLEEP)
+    """
+    print("=" * 50)
+    print("=== HomeGuard Security System ===")
+    print("=" * 50)
+    print(f"Mode: {system_mode}\n")
+    
+    # Use sensor objects instead of dictionaries
+    sensors = [
+        Sensor("MOTION_001", "Living Room", "motion"),
+        Sensor("TEMP_001", "Kitchen", "temperature", threshold=35),
+        Sensor("DOOR_001", "Front Door", "door"),
+        Sensor("SMOKE_001", "Bedroom", "smoke")
+    ]
+    
+    # Simulate time passing (each iteration = 1 minute)
+    for minute in range(duration_minutes):
+        current_time = datetime.now().strftime("%H:%M:%S")
+        print(f"\nTime: {current_time}")
+        
+        # Read all sensors
+        for sensor in sensors:
+            reading = sensor.read()
+            
+            # Display the reading
+            if sensor.type == "temperature":
+                status = "Normal" if 65 <= reading <= 75 else "Abnormal"
+                print(f"[READING] {sensor.location} Temperature: {reading}°F ({status})")
+            elif sensor.type == "motion":
+                status = "DETECTED" if reading else "No activity"
+                print(f"[READING] {sensor.location} Motion: {status}")
+            elif sensor.type == "door":
+                print(f"[READING] {sensor.location}: {reading}")
+            elif sensor.type == "smoke":
+                print(f"[READING] {sensor.location} Smoke: {reading}")
+            
+            # Process the reading and trigger alerts if needed
+            # Convert sensor object to dict format for process_reading function
+            sensor_dict = {
+                "id": sensor.id,
+                "location": sensor.location,
+                "type": sensor.type,
+                "threshold": sensor.threshold
+            }
+            alerts = process_reading(sensor_dict, reading, system_mode)
+            
+            # Trigger all alerts
+            for alert in alerts:
+                trigger_alert(alert)
+                if alert["severity"] in ["HIGH", "CRITICAL"]:
+                    log_event("Sending notification to homeowner...")
+        
+        # Small delay to make output readable (optional)
+        import time
+        time.sleep(0.5)  # 0.5 second delay between iterations
+    
+    print("\n" + "=" * 50)
+    print("Simulation complete!")
+    print("=" * 50)
+
+# Main execution
+if __name__ == "__main__":
+    # Run the simulation
+    run_simulation(duration_minutes=3, system_mode="AWAY")
+```
+
+</details>
+
+**Expected outcome:** You have a complete, working simulator that runs and displays formatted output.
 
 **Checkpoint:** Run your complete program and verify it produces output similar to the sample.
 
@@ -207,9 +597,9 @@ Verify: You have a complete, working simulator that runs and displays formatted 
 
 ### Step 7: Testing Your System
 
-Do: Verify your system works correctly and handles all scenarios.
+**Objective:** Verify your system works correctly and handles all scenarios.
 
-Do:
+**What to do:**
 1. Run your simulator multiple times to see different scenarios
 2. Test different system modes (HOME, AWAY, SLEEP)
 3. Verify that alerts trigger correctly
@@ -220,7 +610,10 @@ Do:
 2. **Safety Test:** Check that temperature and smoke alerts work
 3. **Comfort Test:** Run with `system_mode="HOME"` and verify comfort notifications appear
 
-**Observable output format:**
+**Expected output format:**
+<details>
+<summary>Show code for this step (code)</summary>
+
 ```
 === HomeGuard Security System ===
 Time: 14:30:00
@@ -237,35 +630,18 @@ Time: 14:31:00
 [LOG] [14:31:00] Sending notification to homeowner...
 ```
 
+</details>
+
 **Checkpoint:** Your simulator should run without errors and display formatted output for all sensor types.
 
 ---
 
 ## Submission Guidelines
 
-### What to Submit
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
 
-**Required deliverables:**
-- [ ] Your complete `homeguard_system.py` or  `homeguard_system.ipynb` file with all code implemented
-- [ ] A screenshot or text output showing your simulator running (at least 3 time iterations)
-- [ ] A brief explanation (2-3 sentences) of how your code works
-
-### How to Submit
-
-**Upload your work:**
-1. **For code files:** Upload your `homeguard_system.py` file directly to the platform
-2. **For screenshots:** Upload a PNG or JPG image showing your program's output
-3. **For text output:** Copy and paste the output into a text file or directly into the submission field
-
-**Important notes:**
-- Make sure your code runs without errors
-- Include comments in your code explaining key sections
-- Test your code before submitting
-- Your output should show at least one alert being triggered
-
-**Due date:** Check with your instructor for the specific due date.
-
----
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Troubleshooting
 
@@ -368,25 +744,39 @@ These concepts form the foundation of all programming and are especially importa
 
 ---
 
-*Test your code frequently and ask for help when you get stuck.*
+*Good luck with your HomeGuard Security System! Remember to test your code frequently and don't hesitate to ask for help if you get stuck.*
 
-## Verify
+## Progressive tips and templates
 
-The reviewer can run the stated command and see the observable output for the fixed cases.
+Use this section only after you try the core path.
 
-## Explain
+### Tip 1: Check one result at a time
 
-Which edge case did you handle explicitly, and why does it matter?
+Print one sensor, one reading, and one alert before you connect the full system.
 
-## Submission Sanity Check
+### Tip 2: Keep each function focused
 
-Before you submit:
-- Keep only files for this lab.
-- Name files clearly.
-- Remove secrets, API keys, tokens, and unrelated data.
-- Make `lab_proof.md` the entry point for the reviewer.
+Each function should create one object, check one condition, or process one collection.
 
-## Optional Stretch
 
-- Add one meaningful edge case or refactor one repeated block into a function.
-- Create a small UI with vibecoding only if it makes the program easier to test. Deploy only if the app has no secrets.
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.
